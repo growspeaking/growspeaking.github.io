@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GROW Level Test (중급)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF4EE;--card:#fff;--ink:#2A1C16;--sub:#7A6258;--line:#F1D9CC;--main:#FF6A3D;--hl:#FF6A3D;--soft:#FFE3D6;--ok:#1F8A5B;--okbg:#DFF3E9;--no:#C8453B;--nobg:#FBE4E1}
+@media (prefers-color-scheme:dark){:root{--bg:#1C1411;--card:#2A1E19;--ink:#F7EDE8;--sub:#BFA79C;--line:#4A362D;--main:#FF7A4D;--hl:#FF7A4D;--soft:#4A2A1E;--ok:#5FD39B;--okbg:#17382B;--no:#FF8D83;--nobg:#40201D}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:4px 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.primary{width:100%;padding:14px;background:var(--main);color:#fff;font-weight:700;font-size:16px}
+.primary:disabled{opacity:.4;cursor:default}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);padding:10px 14px;font-size:14px}
+.inp{width:100%;padding:14px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-bottom:10px}
+.hint{color:var(--sub);font-size:13px;margin:6px 0 12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:16px}.bar i{display:block;height:100%;background:var(--hl);width:0;transition:width .25s}
+.badge{display:inline-block;font-size:12px;padding:2px 9px;border-radius:10px;background:var(--soft);border:1px solid var(--soft);color:var(--main);font-weight:700}
+.logo{display:inline-block;background:var(--main);color:#fff;font-weight:700;letter-spacing:2px;border-radius:10px;padding:6px 12px;font-size:18px;margin-right:8px;vertical-align:middle}
+.slogan{color:var(--sub);font-size:13px;margin:-8px 0 16px}
+.big{color:var(--main)}
+.ko{font-size:19px;font-weight:700;margin:10px 0 14px;overflow-wrap:anywhere}
+.ans{min-height:56px;border:1px dashed var(--line);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;background:var(--bg)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{padding:9px 13px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:16px}
+.chip.used{opacity:.25;pointer-events:none}
+.ans .chip{background:var(--main);color:#fff;border-color:var(--main)}
+.en{font-size:18px;margin:6px 0 14px;overflow-wrap:anywhere}.en u{text-decoration:none;border-bottom:2px dashed var(--sub);padding:0 18px}
+.opt{display:block;width:100%;text-align:left;padding:13px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:16px}
+.opt.ok,.fb.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no,.fb.no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.fb{white-space:pre-line;padding:12px;border-radius:10px;border:1px solid var(--line);margin:8px 0 12px;font-size:15px}
+.big{font-size:26px;font-weight:700;text-align:center;margin:6px 0}
+.lv{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}.lv b{width:54px}.lv .t{flex:1;height:10px;background:var(--line);border-radius:5px;overflow:hidden}.lv .t i{display:block;height:100%;background:var(--main)}.lv span{width:56px;text-align:right}
+.rc{max-height:420px;overflow:auto;white-space:pre-line;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0;font-size:14px}
+.cta{background:var(--soft);border-radius:12px;padding:16px;margin:16px 0 12px}
+.cta h3{margin:0 0 4px;font-size:17px;color:var(--main)}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--main);opacity:.8;margin-bottom:2px}
+.cta ul{margin:10px 0 14px;padding:0;list-style:none;font-size:14px}.cta li{margin:5px 0;padding-left:22px;position:relative}.cta li:before{content:"✓";position:absolute;left:2px;color:var(--main);font-weight:700}
+.cta .hint{margin:8px 0 0;text-align:center}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1><span class="logo">GROW</span>Level Test <span class="badge">중급</span></h1>
+<p class="slogan">Think it. Say it yourself. Get real feedback.</p>
+
+<section id="gate" class="card">
+  <input id="pw" type="password" class="inp" placeholder="비밀번호" autocomplete="off">
+  <button class="primary" id="pwgo">입장</button>
+  <p class="hint" id="pwmsg" style="margin-bottom:0"></p>
+</section>
+
+<section id="start" class="card hide">
+  <p style="margin-top:0;font-weight:700;font-size:18px">GROW Level Test (중급) — 내 비즈니스 영어 회화 레벨은?</p>
+  <p class="hint">문항 수: 30개<br>소요 시간: 약 10~15분<br>일상과 직장 표현부터 회의, 이메일, 전화, 일정 조율, 협상까지 실제 업무 상황 문장으로 구성했어요.</p>
+  <input id="sname" class="inp" placeholder="이름" autocomplete="off">
+  <button class="primary" id="go">테스트 시작</button>
+</section>
+
+<section id="quiz" class="card hide">
+  <div class="row"><span class="hint" id="prog" style="margin:0"></span><button class="ghost" id="quit">그만하기</button></div>
+  <div class="bar"><i id="fill"></i></div>
+  <div id="qbody"></div>
+</section>
+
+<section id="result" class="card hide">
+  <div class="hint" style="text-align:center;margin:0">나의 회화 레벨</div>
+  <div class="big" id="lvname"></div>
+  <p class="hint" id="lvdesc" style="text-align:center"></p>
+  <div id="bars"></div>
+  <div class="cta">
+    <div class="eyebrow">GROW FREE TRIAL</div>
+    <h3>1주일 무료 체험</h3>
+    <div style="font-size:14px">GROW 체험에서는 문장별 설명까지 볼 수 있어요.</div>
+    <ul>
+      <li>GROW 앱으로 1주일 회화 연습</li>
+      <li>궁금한 표현은 선생님께 바로 질문</li>
+      <li>1:1 발음 체크</li>
+      <li>무료 체험 후 자동 결제 없음</li>
+    </ul>
+    <button class="primary" id="trial">1주일 무료 체험 신청하기</button>
+    <p class="hint" id="trialmsg">버튼을 누르면 결과가 자동으로 복사되고 선생님 프로필이 열려요.<br>1:1 채팅을 눌러 붙여넣기만 하면 신청 끝!</p>
+  </div>
+  <div class="rc hide" id="rtext"></div>
+  <button class="ghost" id="copy" style="width:100%;margin-bottom:10px">결과만 복사하기</button>
+  <button class="ghost" id="again" style="width:100%">다시 테스트</button>
+</section>
+</main>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  // t:"a" 문장 만들기 / "b" 빈칸 고르기 / "c" 빈칸 쓰기. L: 1 초급 2 중급 3 고급
+  var Q=[
+   {L:1,t:"a",ko:"체크인은 몇 시예요?",en:"What time is check-in?"},
+   {L:1,t:"c",ko:"저는 은행에서 근무해요.",s:"I ___ at a bank.",ans:["work"]},
+   {L:1,t:"c",ko:"퇴근하고 보통 운동해요.",s:"I usually work out ___ work.",ans:["after"]},
+   {L:1,t:"b",ko:"이번 주말에 뭐 할 거예요?",s:"What are you ___ this weekend?",o:["do","doing","did","does"],a:1},
+   {L:1,t:"a",ko:"커피 한 잔 하실래요?",en:"Would you like a cup of coffee?"},
+   {L:1,t:"c",ko:"어제 늦게까지 일했어요.",s:"I ___ late yesterday.",ans:["worked","stayed"]},
+   {L:1,t:"b",ko:"출근하는 데 한 시간 걸려요.",s:"It ___ an hour to get to work.",o:["takes","spends","needs","gets"],a:0},
+   {L:1,t:"a",ko:"나중에 다시 연락드릴게요.",en:"I'll get back to you later."},
+   {L:2,t:"a",ko:"모두 오셨으니 시작하겠습니다.",en:"Now that everyone's here, let's get started.",alt:["Let's get started now that everyone's here."]},
+   {L:2,t:"c",ko:"제가 그걸 완전히 깜빡했어요.",s:"It completely ___ my mind.",ans:["slipped"],h:"s"},
+   {L:2,t:"b",ko:"회신이 늦어 죄송합니다.",s:"Apologies for the ___ response.",o:["delay","delayed","delays","delaying"],a:1},
+   {L:2,t:"a",ko:"요즘 너무 바빠서 쉴 틈이 없어요.",en:"I've been so busy lately that I can't take a break.",alt:["Lately I've been so busy that I can't take a break."]},
+   {L:2,t:"c",ko:"지난번 메일에 이어서 연락드립니다.",s:"I'm following ___ on my previous email.",ans:["up"],h:"u"},
+   {L:2,t:"a",ko:"목요일 오후는 어떠세요?",en:"Would Thursday afternoon work for you?"},
+   {L:2,t:"c",ko:"일정이 조금 밀리고 있어요.",s:"We're running a bit ___ schedule.",ans:["behind"],h:"b"},
+   {L:2,t:"b",ko:"그 영화 정말 볼 만했어요.",s:"The movie was really worth ___.",o:["watch","watching","to watch","watched"],a:1},
+   {L:2,t:"a",ko:"일정을 다음 주로 미룰 수 있을까요?",en:"Would it be possible to push this to next week?"},
+   {L:2,t:"c",ko:"그 식당은 가격에 비해 양이 푸짐해요.",s:"The portions are generous ___ the price.",ans:["for"],h:"f"},
+   {L:2,t:"b",ko:"맞는 말씀이에요.",s:"That's a fair ___.",o:["point","idea","word","opinion"],a:0},
+   {L:2,t:"c",ko:"좀 더 자세히 설명해 주시겠어요?",s:"Could you ___ on that?",ans:["elaborate","expand"],h:"e"},
+   {L:3,t:"a",ko:"말씀은 알겠지만 걱정되는 부분이 있어요.",en:"I understand where you're coming from, but I have some concerns."},
+   {L:3,t:"c",ko:"그건 회의 끝나고 따로 얘기해요.",s:"Let's take this ___.",ans:["offline"],h:"o"},
+   {L:3,t:"b",ko:"저 지금은 일을 더 맡기 어려워요.",s:"I'm at ___ right now.",o:["capacity","limit","full","maximum"],a:0},
+   {L:3,t:"a",ko:"(그가 또 늦었어요.) 하긴, 길이 많이 막히긴 했어요.",en:"To be fair, there was a lot of traffic.",alt:["There was a lot of traffic, to be fair."]},
+   {L:3,t:"c",ko:"다음 주에 잠깐 이야기 나눠요.",s:"Let's touch ___ next week.",ans:["base"],h:"b"},
+   {L:3,t:"b",ko:"엄밀히 말하면 그건 거짓말은 아니에요.",s:"___, that's not a lie.",o:["Technically","Literally","Practically","Arguably"],a:0},
+   {L:3,t:"a",ko:"이론상으로는 맞지만 현실적으로는 어려울 것 같아요.",en:"That makes sense in theory, but it might be difficult in practice.",alt:["In theory, that makes sense, but it might be difficult in practice.","That makes sense in theory, but in practice it might be difficult.","In theory, that makes sense, but in practice it might be difficult."]},
+   {L:3,t:"c",ko:"그 조건은 저희에게 받아들이기 어렵습니다.",s:"That's a deal-___ for us.",ans:["breaker"],h:"b"},
+   {L:3,t:"c",ko:"제안은 감사하지만 정중히 사양하겠습니다.",s:"Thank you for the offer, but I'll have to ___.",ans:["decline","pass"],h:"d"},
+   {L:3,t:"b",ko:"한마디로, 시간이 더 필요해요.",s:"Long story ___, we need more time.",o:["short","long","brief","told"],a:0}
+  ];
+
+
+  var LN={1:"초급",2:"중급",3:"고급"};
+  var LVFULL={"초":"초급","초중":"초급~중급 사이","중":"중급","중고":"중급~고급 사이","고":"고급"};
+  var idx=0,res=[],locked=false,rtext="";
+  function show(id){["gate","start","quiz","result"].forEach(function(s){$(s).classList.toggle("hide",s!==id)});}
+  function norm(s){return s.toLowerCase().replace(/[.,!?]/g,"").replace(/\s+/g," ").trim();}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function head(q){return '<span class="badge">'+LN[q.L]+'</span>';}
+
+  function next(){
+    if(idx>=Q.length)return finish();
+    locked=false;var q=Q[idx],b=$("qbody");
+    $("prog").textContent=(idx+1)+" / "+Q.length;$("fill").style.width=(idx/Q.length*100)+"%";
+    b.innerHTML="";
+    var ko=document.createElement("div");ko.className="ko";ko.textContent=q.ko;
+    var fb=document.createElement("div");
+    function done(ok,msg,given,correct){
+      locked=true;res.push({L:q.L,ok:ok,ko:q.ko,given:given||"",correct:correct||""});
+      fb.className="fb "+(ok?"ok":"no");fb.textContent=msg;
+      var nb=document.createElement("button");nb.className="primary";nb.textContent=idx===Q.length-1?"결과 보기":"다음 ▶";
+      nb.onclick=function(){idx++;next();};
+      b.appendChild(nb);setTimeout(function(){nb.focus();},300);
+    }
+    if(q.t==="a"){
+      var words=q.en.replace(/[.,!?]/g,"").split(" ").map(function(w,i){return (i>0||/^I($|')/.test(w))?w:w.toLowerCase();});
+      var ansEl=document.createElement("div");ansEl.className="ans";
+      var pool=document.createElement("div");pool.className="pool";
+      var picked=[];
+      var chips=shuffle(words.map(function(w,i){return {w:w,i:i};}));
+      var ok=document.createElement("button");ok.className="primary";ok.textContent="확인";ok.disabled=true;
+      var rs=document.createElement("button");rs.className="ghost";rs.textContent="다시 놓기";rs.style.marginBottom="10px";
+      function draw(){
+        ansEl.innerHTML="";
+        picked.forEach(function(c,pi){var x=document.createElement("button");x.className="chip";x.textContent=c.w;x.onclick=function(){if(locked)return;picked.splice(pi,1);draw();};ansEl.appendChild(x);});
+        Array.prototype.forEach.call(pool.children,function(el,k){el.classList.toggle("used",picked.indexOf(chips[k])>=0);});
+        ok.disabled=picked.length!==words.length;
+      }
+      chips.forEach(function(c){var x=document.createElement("button");x.className="chip";x.textContent=c.w;x.onclick=function(){if(locked||picked.indexOf(c)>=0)return;picked.push(c);draw();};pool.appendChild(x);});
+      rs.onclick=function(){if(locked)return;picked=[];draw();};
+      ok.onclick=function(){
+        if(locked)return;
+        var got=picked.map(function(c){return c.w}).join(" ");
+        var all=[q.en].concat(q.alt||[]);
+        var hit=all.filter(function(x){return norm(got)===norm(x);})[0];
+        var good=!!hit;
+        ok.classList.add("hide");rs.classList.add("hide");
+        var shown=hit||q.en,others=all.filter(function(x){return x!==shown;});
+        var more=others.length?"\n💡 이 문장도 정답이에요: "+others.join(" / "):"";
+        done(good,(good?"정답! ":"정답: ")+shown+more,got.charAt(0).toUpperCase()+got.slice(1),q.en);
+      };
+      var hd=document.createElement("div");hd.innerHTML=head(q);b.appendChild(hd);
+      b.appendChild(ko);b.appendChild(ansEl);b.appendChild(pool);b.appendChild(rs);b.appendChild(ok);b.appendChild(fb);
+      draw();
+    }else if(q.t==="c"){
+      var hc=document.createElement("div");hc.innerHTML=head(q);b.appendChild(hc);b.appendChild(ko);
+      var enc=document.createElement("div");enc.className="en";enc.innerHTML=q.s.replace("___","<u>&nbsp;&nbsp;&nbsp;&nbsp;</u>");b.appendChild(enc);
+      var inp=document.createElement("input");inp.type="text";inp.className="inp";inp.autocomplete="off";inp.autocapitalize="off";inp.spellcheck=false;inp.placeholder=q.h?"빈칸에 들어갈 말 (첫 글자: "+q.h+")":"빈칸에 들어갈 말을 쓰세요";
+      var go=document.createElement("button");go.className="primary";go.textContent="확인";
+      function sub(){
+        if(locked||!inp.value.trim())return;
+        var v=norm(inp.value),good=q.ans.some(function(x){return norm(x)===v;});
+        inp.disabled=true;go.classList.add("hide");
+        var oth=q.ans.length>1?"\n💡 이 말도 정답이에요: "+q.ans.slice(1).join(" / "):"";
+        done(good,(good?"정답! ":"정답: ")+q.s.replace("___",q.ans[0])+oth,q.s.replace("___",inp.value.trim()),q.s.replace("___",q.ans[0]));
+      }
+      go.onclick=sub;inp.onkeydown=function(e){if(e.key==="Enter")sub();};
+      b.appendChild(inp);b.appendChild(go);b.appendChild(fb);inp.focus();
+    }else{
+      var h=document.createElement("div");h.innerHTML=head(q);b.appendChild(h);b.appendChild(ko);
+      var en=document.createElement("div");en.className="en";en.innerHTML=q.s.replace("___","<u>&nbsp;</u>");
+      b.appendChild(en);
+      var btns=[];
+      shuffle(q.o.map(function(t,i){return {t:t,i:i};})).forEach(function(c){
+        var x=document.createElement("button");x.className="opt";x.textContent=c.t;btns.push({el:x,i:c.i});
+        x.onclick=function(){
+          if(locked)return;
+          var good=c.i===q.a;
+          btns.forEach(function(y){y.el.disabled=true;if(y.i===q.a)y.el.classList.add("ok");});
+          if(!good)x.classList.add("no");
+          done(good,(good?"정답! ":"정답: ")+q.s.replace("___",q.o[q.a]),q.s.replace("___",c.t),q.s.replace("___",q.o[q.a]));
+        };
+        b.appendChild(x);
+      });
+      b.appendChild(fb);
+    }
+  }
+
+  function finish(){
+    var sc={1:0,2:0,3:0},tot={1:0,2:0,3:0};
+    res.forEach(function(r){tot[r.L]++;if(r.ok)sc[r.L]++;});
+    var lv,desc;
+    function r(L){return tot[L]?sc[L]/tot[L]:0;}
+    var lv,desc,rec;
+    if(r(1)<0.6){lv="초";desc="기본 문장부터 차근차근 다져 가는 단계예요.";rec="추천: 일상회화 기본 표현 + 직장 생활 기초 문장";}
+    else if(r(2)<0.6){lv="초중";desc="기본 표현은 탄탄해요. 업무 영어로 넘어가는 단계예요.";rec="추천: 비즈니스 영어 — 회의, 이메일, 전화 기초";}
+    else if(r(3)<0.3){lv="중";desc="기본 업무 소통이 가능해요. 비즈니스 표현을 탄탄히 다지는 단계예요.";rec="추천: 비즈니스 영어 — 일정 조율, 진행 보고, 정중한 요청 + 회화 부사";}
+    else if(r(3)<0.6){lv="중고";desc="업무 영어가 안정적이고 고급 표현도 일부 써요. 고급으로 넘어가는 단계예요.";rec="추천: 비즈니스 영어 — 협상, 피드백 + 원어민이 자주 쓰는 회사 표현";}
+    else{lv="고";desc="원어민 회사 표현까지 자연스럽게 써요! 길게 말하기를 더 키워 보세요.";rec="추천: 원어민이 자주 쓰는 회사 표현 + 이야기 만들기";}
+    desc=desc.replace(/([.!?]) /g,"$1\n");desc+="\n"+rec;
+    $("lvname").textContent=LVFULL[lv];$("lvdesc").textContent=desc;$("lvdesc").style.whiteSpace="pre-line";
+    var bars=$("bars");bars.innerHTML="";
+    [1,2,3].forEach(function(L){var d=document.createElement("div");d.className="lv";d.innerHTML="<b>"+LN[L]+"</b><div class='t'><i style='width:"+(tot[L]?sc[L]/tot[L]*100:0)+"%'></i></div><span>"+sc[L]+" / "+tot[L]+"</span>";bars.appendChild(d);});
+    var nm=$("sname").value.trim()||"(이름 없음)",dt=new Date();
+    var tm=dt.getFullYear()+"."+(dt.getMonth()+1)+"."+dt.getDate()+" "+("0"+dt.getHours()).slice(-2)+":"+("0"+dt.getMinutes()).slice(-2);
+    var wl=res.filter(function(r){return !r.ok});var wr=wl.map(function(r,i){return (i+1)+") "+r.ko+"\n   내 답: "+(r.given||"(없음)")+"\n   정답: "+r.correct;});
+    rtext="[GROW Level Test (중급) 결과]\n이름: "+nm+"\n레벨: "+LVFULL[lv]+"\n초급 "+sc[1]+"/"+tot[1]+", 중급 "+sc[2]+"/"+tot[2]+", 고급 "+sc[3]+"/"+tot[3]+"\n일시: "+tm+(wr.length?"\n\n[틀린 문제 "+wr.length+"개]\n"+wr.join("\n"):"");
+    $("rtext").textContent=rtext;$("copy").textContent="결과만 복사하기";
+    $("fill").style.width="100%";show("result");
+  }
+
+  $("go").onclick=function(){try{localStorage.setItem("bizlv-name",$("sname").value);}catch(e){}idx=0;res=[];show("quiz");next();};
+  $("quit").onclick=function(){show("start");};
+  $("again").onclick=function(){show("start");};
+  // ▼ 무료 체험 신청 링크 (카톡 오픈채팅, 숨고 등). 비워 두면 복사만 돼요.
+  var TRIAL_URL="https://open.kakao.com/o/swQMYi2i";
+  function copyNow(){var ta=document.createElement("textarea");ta.value=rtext;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}document.body.removeChild(ta);if(!ok&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(rtext).catch(function(){});}}
+  $("trial").onclick=function(){copyNow();if(TRIAL_URL){window.open(TRIAL_URL,"_blank");$("trialmsg").innerHTML="결과가 복사됐어요!<br>선생님 프로필에서 1:1 채팅을 누르고 붙여넣어 보내 주세요.";}else{$("trialmsg").innerHTML="결과가 복사됐어요!<br>선생님 카톡으로 붙여넣어 보내 주세요.";}};
+  $("copy").onclick=function(){var b=$("copy");function ok(){b.textContent="복사됨! 카톡에 붙여넣으세요";}function fb(){var ta=document.createElement("textarea");ta.value=rtext;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(ta);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(rtext).then(ok,fb);}else{fb();}};
+  try{$("sname").value=localStorage.getItem("bizlv-name")||"";}catch(e){}
+  var PH="0542447a837141ffad7fcbd4edd34a0371b53b12b3c3c86474f6c5a9bb8af8be";
+  function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(h){return Array.prototype.map.call(new Uint8Array(h),function(x){return("0"+x.toString(16)).slice(-2)}).join("");});}
+  function tryPw(){if(!window.crypto||!crypto.subtle){$("pwmsg").textContent="이 브라우저에서는 사용할 수 없어요. Chrome이나 Safari로 열어 주세요.";return;}sha($("pw").value.trim()).then(function(h){if(h===PH){show("start");}else{$("pwmsg").textContent="비밀번호가 맞지 않아요.";}});}
+  $("pwgo").onclick=tryPw;$("pw").onkeydown=function(e){if(e.key==="Enter")tryPw();};
+})();
+</script>
+</body>
+</html>
